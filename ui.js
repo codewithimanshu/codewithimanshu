@@ -6,12 +6,12 @@
     back = $('#back');
   const projects = window.PROJECTS;
   const number = (i) => String(i).padStart(2, '0');
-  const liveSlug = projects.find((p) => p.status === 'pilot').slug;
-  const cookbook =
-    ['file:'].includes(location.protocol) ||
-    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-      ? '../coding-agent-cookbook/index.html'
-      : 'https://codewithimanshu.github.io/' + liveSlug + '/';
+  const liveSlug = 'coding-agent-cookbook';
+  const local =
+    location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const demo = (slug) =>
+    local ? '../' + slug + '/index.html' : 'https://codewithimanshu.github.io/' + slug + '/';
+  const cookbook = demo(liveSlug);
   const contacts = [
     ['GitHub', 'https://github.com/codewithimanshu'],
     ['LinkedIn', 'https://www.linkedin.com/in/codewithimanshu'],
@@ -83,23 +83,23 @@
         '<h2 id="panelTitle">Projects<span>.</span></h2>' +
         '<h3>Try now</h3>' +
         projects
-          .filter((p) => p.status === 'pilot')
+          .filter((p) => p.status === 'live')
           .map(projectRow)
           .join('') +
-        '<h3>On the roadmap</h3>' +
+        (projects.some((p) => p.status === 'planned') ? '<h3>On the roadmap</h3>' : '') +
         projects
           .filter((p) => p.status === 'planned')
           .map(projectRow)
           .join('');
     } else if (selected) {
-      const ready = selected.status === 'pilot';
+      const ready = selected.status === 'live';
       panel.innerHTML =
         '<div class="meta">' +
         number(projects.indexOf(selected) + 1) +
         ' / ' +
         selected.category +
         ' / ' +
-        (ready ? 'Pilot' : 'Planned') +
+        (ready ? 'Live' : 'Planned') +
         '</div>' +
         '<h2 id="panelTitle">' +
         selected.title +
@@ -107,17 +107,15 @@
         selected.description +
         '</p>' +
         '<h3>' +
-        (ready ? 'First lesson' : 'In the plan') +
+        (ready ? 'Try this' : 'In the plan') +
         '</h3>' +
         '<ol>' +
         selected.details.map((s) => '<li>' + s + '</li>').join('') +
         '</ol>' +
-        '<a class="primary" href="' +
-        cookbook +
-        '">' +
-        (ready ? 'Launch the lesson' : 'Try the cookbook') +
-        arrow +
-        '</a>';
+        (ready
+          ? `<a class="primary" href="${demo(selected.slug)}">${selected.slug === liveSlug ? 'Launch the lesson' : 'Open demo'}${arrow}</a>
+        <a class="connect-link" href="https://github.com/codewithimanshu/${selected.slug}" target="_blank" rel="noopener">View source on GitHub${external}</a>`
+          : '');
     } else return;
     if (!drawer.open) drawer.showModal();
     drawer.scrollTop = 0;

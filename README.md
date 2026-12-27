@@ -9,7 +9,7 @@
   </picture>
 </a>
 
-**[Explore the 3D room](https://codewithimanshu.github.io/codewithimanshu/)** · [Latest experiment](#latest-experiment) · [Coming next](#coming-next) · [Connect](#connect)
+**[Explore the 3D room](https://codewithimanshu.github.io/codewithimanshu/)** · [Latest experiment](#latest-experiment) · [Projects](#projects) · [Coming next](#coming-next) · [Connect](#connect)
 
 I build developer tools and teach by breaking things on purpose. Scroll into the room, take a seat and turn to the laptop. Can you fix a signup button that only breaks on a phone?
 
@@ -30,17 +30,22 @@ I hid the bug in a tiny signup page. Give your agent the starter page and ask it
 
 **On my desk now** · The Build Room, a 3D map of my projects. Drag to rotate the room, tap the lamp to work late and click the plant by the turntable for a small surprise.
 
+## Projects
+
+| Repository | What to try | Live |
+| --- | --- | --- |
+| [**Coding Agent Cookbook**](https://github.com/codewithimanshu/coding-agent-cookbook) | A signup button looks fine on mobile. Tap it and nothing happens. Find out why, fix it and prove the fix works. | [Open demo](https://codewithimanshu.github.io/coding-agent-cookbook/) |
+| [**UI Motion Playground**](https://github.com/codewithimanshu/ui-motion-playground) | Tune the motion of an interface and take the working code with you. | [Open demo](https://codewithimanshu.github.io/ui-motion-playground/) |
+| [**Awesome First Contributions**](https://github.com/codewithimanshu/awesome-first-contributions) | Find a project where a first contribution is actually within reach. | [Open demo](https://codewithimanshu.github.io/awesome-first-contributions/) |
+| [**AI Agents by Example**](https://github.com/codewithimanshu/ai-agents-by-example) | Check a budget assistant’s math and see how it handles conflicting numbers. | [Open demo](https://codewithimanshu.github.io/ai-agents-by-example/) |
+| [**Awesome Market Data APIs**](https://github.com/codewithimanshu/awesome-market-data-apis) | Compare sources of market data before writing an integration. | [Open demo](https://codewithimanshu.github.io/awesome-market-data-apis/) |
+| [**Three.js Starter Kit**](https://github.com/codewithimanshu/threejs-starter-kit) | Start with an empty 3D scene and build a miniature workspace. | [Open demo](https://codewithimanshu.github.io/threejs-starter-kit/) |
+| [**Code to Video**](https://github.com/codewithimanshu/code-to-video) | Turn a queue simulation into a captioned video. | [Open demo](https://codewithimanshu.github.io/code-to-video/) |
+| [**System Design Labs**](https://github.com/codewithimanshu/system-design-labs) | Drop a chat connection and replay messages without delivering them twice. | [Open demo](https://codewithimanshu.github.io/system-design-labs/) |
+
 ## Coming next
 
-| Planned project | What you’ll be able to do |
-| --- | --- |
-| **UI Motion Playground** | Tune the motion of an interface and take the working code with you. |
-| **Awesome First Contributions** | Find a project where a first contribution is actually within reach. |
-| **AI Agents by Example** | Build small agents with sample inputs and answers you can check by hand. |
-| **Awesome Market Data APIs** | Compare sources of market data before writing an integration. |
-| **Three.js Starter Kit** | Start with an empty 3D scene and build a miniature workspace. |
-| **Code to Video** | Turn a small simulation into a narrated visual explanation. |
-| **System Design Labs** | Build a chat app for two people, then make it survive a dropped connection. |
+What should I build next? [Suggest a lab or a bug to investigate](https://github.com/codewithimanshu/codewithimanshu/issues/new).
 
 ## Connect
 
