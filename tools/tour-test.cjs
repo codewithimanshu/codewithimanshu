@@ -43,6 +43,7 @@ async function walkthrough(browser, mode, width, height) {
       'Horizontal overflow',
     );
     assert(await $('#lens #room').isVisible());
+    if (cut === 3) await page.waitForSelector('#trialDemo[src]:not([inert])');
     await capture(name);
     console.log(mode, name, 'reached', progress);
   }
@@ -63,7 +64,12 @@ async function walkthrough(browser, mode, width, height) {
     const trial = page.frameLocator('#trialDemo');
     const button = trial.getByRole('button', { name: 'Start free trial' });
     async function trySignup() {
+      await page.waitForSelector('#trialDemo[src]:not([inert])');
       await button.waitFor();
+      await button.evaluate(async el => {
+        await el.ownerDocument.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
       const box = await button.boundingBox();
       const x = box.x + box.width / 2,
         y = box.y + box.height / 2;
