@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "esbuild": "0.27.3",
+    "three": "0.183.2"
+  },
+  "name": "build-room",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "covers": "node tools/render.cjs --motion && node tools/encode.cjs",
+    "test": "node tools/check.cjs",
+    "tour": "node tools/tour-test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "sharp": "0.34.5"
+  }
+}
