@@ -38,6 +38,30 @@
   $('#count').textContent = number(projects.length);
   $('[data-cookbook]').href = cookbook;
 
+  const spaces = window.SPACES;
+  let activeSpace = 0;
+  const picker = document.createElement('div');
+  picker.className = 'picker';
+  picker.innerHTML =
+    '<select id="space" aria-label="3D workspace">' +
+    spaces
+      .map((s, i) => '<option value="' + i + '">' + number(i + 1) + ' / ' + s.title + '</option>')
+      .join('') +
+    '</select><button data-open="collection">View projects</button>';
+  $('.kicker').replaceWith(picker);
+  $('#space').onchange = (e) => {
+    activeSpace = Number(e.target.value);
+    const space = spaces[activeSpace];
+    document.querySelectorAll('[data-spot]').forEach((mark, i) => {
+      let n = space.items[i],
+        project = projects[n - 1];
+      spots[mark.dataset.spot] = project.slug;
+      mark.querySelector('span').textContent = number(n);
+      mark.querySelector('b').textContent = project.title;
+      mark.setAttribute('aria-label', number(n) + ' ' + project.title);
+    });
+    window.dispatchEvent(new CustomEvent('workspace', { detail: activeSpace }));
+  };
   function projectRow(p) {
     return (
       '<button class="project-row" data-open="' +
@@ -77,20 +101,28 @@
               '</a>',
           )
           .join('');
-    } else if (section === 'index') {
-      $('#label').textContent = 'The Build Room';
+    } else if (section === 'index' || section === 'collection') {
+      const filtered = section === 'collection';
+      $('#label').textContent = filtered ? 'Workspace ' + number(activeSpace + 1) : 'The Build Room';
+      const space = spaces[activeSpace];
       panel.innerHTML =
-        '<h2 id="panelTitle">Projects<span>.</span></h2>' +
-        '<h3>Try now</h3>' +
-        projects
-          .filter((p) => p.status === 'live')
-          .map(projectRow)
-          .join('') +
-        (projects.some((p) => p.status === 'planned') ? '<h3>On the roadmap</h3>' : '') +
-        projects
-          .filter((p) => p.status === 'planned')
-          .map(projectRow)
-          .join('');
+        '<h2 id="panelTitle">' +
+        (filtered ? space.title : 'Projects') +
+        '<span>.</span></h2>' +
+        (filtered
+          ? '<button class="connect-link" data-open="index">All projects ↗</button>'
+          : '<input id="findProject" placeholder="Search 28 projects" aria-label="Search projects" type="search"><p id="empty" hidden>Try a shorter keyword.</p>') +
+        (filtered ? space.items.map((n) => projects[n - 1]) : projects).map(projectRow).join('');
+      if (!filtered)
+        $('#findProject').oninput = (e) => {
+          let count = 0,
+            query = e.target.value.trim().toLowerCase();
+          panel.querySelectorAll('.project-row').forEach((row, i) => {
+            row.hidden = !JSON.stringify(projects[i]).toLowerCase().includes(query);
+            if (!row.hidden) count++;
+          });
+          $('#empty').hidden = !!count;
+        };
     } else if (selected) {
       const ready = selected.status === 'live';
       panel.innerHTML =

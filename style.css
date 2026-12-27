@@ -860,3 +860,50 @@ li::before {
 body[data-scene='poster'] .desk-controls i {
   display: none;
 }
+.picker {
+  display: flex;
+  max-width: 100%;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: clamp(15px, 3vh, 34px);
+}
+.picker select,
+#findProject {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--faint);
+  border-radius: 12px;
+  padding: 12px 9px;
+  font:
+    600 14px Manrope,
+    sans-serif;
+  max-width: 100%;
+}
+.picker button {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 40px;
+}
+#findProject {
+  width: 100%;
+  margin: 12px 0 20px;
+  font-size: 16px;
+}
+.project-row[hidden] {
+  display: none;
+}
+@media (max-width: 540px) {
+  .picker {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .picker select {
+    font-size: 12px;
+    padding: 9px 3px;
+  }
+  .picker button {
+    font-size: 12px;
+  }
+}

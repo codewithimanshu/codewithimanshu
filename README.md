@@ -28,20 +28,76 @@ I hid the bug in a tiny signup page. Give your agent the starter page and ask it
 | Tap the button at 360, 390 and 430 pixels | The signup screen opens at every width. |
 | Run the same check on desktop | The original desktop flow still works. |
 
-**On my desk now** · The Build Room, a 3D map of my projects. Drag to rotate the room, tap the lamp to work late and click the plant by the turntable for a small surprise.
+**On my desk now** · The Build Room, a 3D map of my projects. Choose a workspace to change the 3D exhibit and numbered projects. Drag to rotate the room, tap the lamp to work late and click the plant by the turntable for a small surprise.
 
 ## Projects
+
+<a href="https://codewithimanshu.github.io/codewithimanshu/">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero.png">
+  <img width="100%" src="./assets/workspaces.webp" alt="Six workspaces in the Build Room. Choose a desk to explore its projects.">
+</picture>
+</a>
+
+[Developer desk](#developer-desk) · [AI laboratory](#ai-laboratory) · [Trading desk](#trading-desk) · [Design studio](#design-studio) · [Robotics workshop](#robotics-workshop) · [Personal library](#personal-library)
+
+### Developer desk
 
 | Repository | What to try | Live |
 | --- | --- | --- |
 | [**Coding Agent Cookbook**](https://github.com/codewithimanshu/coding-agent-cookbook) | A signup button looks fine on mobile. Tap it and nothing happens. Find out why, fix it and prove the fix works. | [Open demo](https://codewithimanshu.github.io/coding-agent-cookbook/) |
 | [**UI Motion Playground**](https://github.com/codewithimanshu/ui-motion-playground) | Tune the motion of an interface and take the working code with you. | [Open demo](https://codewithimanshu.github.io/ui-motion-playground/) |
 | [**Awesome First Contributions**](https://github.com/codewithimanshu/awesome-first-contributions) | Find a project where a first contribution is actually within reach. | [Open demo](https://codewithimanshu.github.io/awesome-first-contributions/) |
-| [**AI Agents by Example**](https://github.com/codewithimanshu/ai-agents-by-example) | Check a budget assistant’s math and see how it handles conflicting numbers. | [Open demo](https://codewithimanshu.github.io/ai-agents-by-example/) |
-| [**Awesome Market Data APIs**](https://github.com/codewithimanshu/awesome-market-data-apis) | Compare sources of market data before writing an integration. | [Open demo](https://codewithimanshu.github.io/awesome-market-data-apis/) |
-| [**Three.js Starter Kit**](https://github.com/codewithimanshu/threejs-starter-kit) | Start with an empty 3D scene and build a miniature workspace. | [Open demo](https://codewithimanshu.github.io/threejs-starter-kit/) |
-| [**Code to Video**](https://github.com/codewithimanshu/code-to-video) | Turn a queue simulation into a captioned video. | [Open demo](https://codewithimanshu.github.io/code-to-video/) |
 | [**System Design Labs**](https://github.com/codewithimanshu/system-design-labs) | Drop a chat connection and replay messages without delivering them twice. | [Open demo](https://codewithimanshu.github.io/system-design-labs/) |
+| [**AI Agent Safety Lab**](https://github.com/codewithimanshu/ai-agent-safety-lab) | Audit permissions and approvals for a simulated refund. | [Open demo](https://codewithimanshu.github.io/ai-agent-safety-lab/) |
+
+### AI laboratory
+
+| Repository | What to try | Live |
+| --- | --- | --- |
+| [**AI Agents by Example**](https://github.com/codewithimanshu/ai-agents-by-example) | Check a budget assistant’s math and see how it handles conflicting numbers. | [Open demo](https://codewithimanshu.github.io/ai-agents-by-example/) |
+| [**Awesome AI Agent Skills**](https://github.com/codewithimanshu/awesome-ai-agent-skills) | Search eight original skills and download one for your next coding session. | [Open demo](https://codewithimanshu.github.io/awesome-ai-agent-skills/) |
+| [**RAG Visualizer**](https://github.com/codewithimanshu/rag-visualizer) | Trace a cracked-screen refund through eight retrieval strategies. | [Open demo](https://codewithimanshu.github.io/rag-visualizer/) |
+| [**Context Engineering Lab**](https://github.com/codewithimanshu/context-engineering-lab) | Decide whether a passenger can bring two bags. | [Open demo](https://codewithimanshu.github.io/context-engineering-lab/) |
+| [**Prompt Engineering Playground**](https://github.com/codewithimanshu/prompt-engineering-playground) | Compare prompt drafts and grade sample answers. | [Open demo](https://codewithimanshu.github.io/prompt-engineering-playground/) |
+| [**AI Agents Company**](https://github.com/codewithimanshu/ai-agents-company) | Follow a task across 20 simulated roles in five departments. | [Open demo](https://codewithimanshu.github.io/ai-agents-company/) |
+| [**AI Concepts Visualized**](https://github.com/codewithimanshu/ai-concepts-visualized) | Explore twenty AI concepts through a leave request. | [Open demo](https://codewithimanshu.github.io/ai-concepts-visualized/) |
+| [**Claude Mastery**](https://github.com/codewithimanshu/claude-mastery) | Practice six Claude workflows on a support project. | [Open demo](https://codewithimanshu.github.io/claude-mastery/) |
+
+### Trading desk
+
+| Repository | What to try | Live |
+| --- | --- | --- |
+| [**Awesome Market Data APIs**](https://github.com/codewithimanshu/awesome-market-data-apis) | Compare sources of market data before writing an integration. | [Open demo](https://codewithimanshu.github.io/awesome-market-data-apis/) |
+| [**Quant Finance Visualized**](https://github.com/codewithimanshu/quant-finance-visualized) | Compare drawdown, recovery and risk using fictional returns. | [Open demo](https://codewithimanshu.github.io/quant-finance-visualized/) |
+| [**Insider Filings Explorer**](https://github.com/codewithimanshu/insider-filings-explorer) | Decode five fictional Form 4 transactions. | [Open demo](https://codewithimanshu.github.io/insider-filings-explorer/) |
+| [**Personal Finance OS**](https://github.com/codewithimanshu/personal-finance-os) | Model monthly spending and savings with a local budget. | [Open demo](https://codewithimanshu.github.io/personal-finance-os/) |
+| [**Data Thinking Lab**](https://github.com/codewithimanshu/data-thinking-lab) | Check whether a redesign really improved signup rates. | [Open demo](https://codewithimanshu.github.io/data-thinking-lab/) |
+
+### Design studio
+
+| Repository | What to try | Live |
+| --- | --- | --- |
+| [**Code to Video**](https://github.com/codewithimanshu/code-to-video) | Turn a queue simulation into a captioned video. | [Open demo](https://codewithimanshu.github.io/code-to-video/) |
+| [**Awesome Design Engineering**](https://github.com/codewithimanshu/awesome-design-engineering) | Find design references by the problem you need to solve. | [Open demo](https://codewithimanshu.github.io/awesome-design-engineering/) |
+| [**Design with AI**](https://github.com/codewithimanshu/design-with-ai) | Turn visual decisions into an editable design brief. | [Open demo](https://codewithimanshu.github.io/design-with-ai/) |
+
+### Robotics workshop
+
+| Repository | What to try | Live |
+| --- | --- | --- |
+| [**Three.js Starter Kit**](https://github.com/codewithimanshu/threejs-starter-kit) | Start with an empty 3D scene and build a miniature workspace. | [Open demo](https://codewithimanshu.github.io/threejs-starter-kit/) |
+| [**CUDA by Example**](https://github.com/codewithimanshu/cuda-by-example) | Map GPU threads to pixels and invert a grayscale image. | [Open demo](https://codewithimanshu.github.io/cuda-by-example/) |
+| [**Robotics Playground**](https://github.com/codewithimanshu/robotics-playground) | Guide a rover to its dock with three simulated range sensors. | [Open demo](https://codewithimanshu.github.io/robotics-playground/) |
+
+### Personal library
+
+| Repository | What to try | Live |
+| --- | --- | --- |
+| [**Excel by Doing**](https://github.com/codewithimanshu/excel-by-doing) | Split a trip bill and trace the spreadsheet formulas. | [Open demo](https://codewithimanshu.github.io/excel-by-doing/) |
+| [**Awesome Startup Funding**](https://github.com/codewithimanshu/awesome-startup-funding) | Find funding programs by stage and eligibility. | [Open demo](https://codewithimanshu.github.io/awesome-startup-funding/) |
+| [**Project Interview Prep**](https://github.com/codewithimanshu/project-interview-prep) | Practice a project explanation and technical follow-ups. | [Open demo](https://codewithimanshu.github.io/project-interview-prep/) |
+| [**Storytelling Playground**](https://github.com/codewithimanshu/storytelling-playground) | Try ten ways to tell a story about your work. | [Open demo](https://codewithimanshu.github.io/storytelling-playground/) |
 
 ## Coming next
 

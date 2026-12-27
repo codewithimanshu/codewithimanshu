@@ -18,7 +18,8 @@ runInNewContext(
 );
 const projects = browser.PROJECTS;
 const recipe = projects.find((p) => p.slug === 'coding-agent-cookbook');
-if (!recipe) throw new Error('The featured cookbook is missing from projects.js.');
+if (!recipe)
+  throw new Error('The featured cookbook is missing from projects.js.');
 
 const roomUrl = values['live-room']
   ? 'https://codewithimanshu.github.io/codewithimanshu/'
@@ -32,15 +33,22 @@ const cookbookLink = values['live-cookbook']
   : 'Local pilot';
 const entry = (text) => text.replaceAll('|', '\\|').replaceAll('\n', ' ');
 const upcoming = projects.filter((p) => p.status === 'planned');
-const rows = projects
-  .filter((p) => p.status === 'live')
-  .map((p) => {
-    const url = values['live-room']
-      ? 'https://codewithimanshu.github.io/' + p.slug + '/'
-      : '../' + p.slug + '/index.html';
-    return `| [**${entry(p.title)}**](https://github.com/codewithimanshu/${p.slug}) | ${entry(p.description)} | [Open demo](${url}) |`;
-  })
-  .join('\n');
+const rows = browser.SPACES.map(
+  (space) =>
+    '### ' +
+    space.title +
+    '\n\n| Repository | What to try | Live |\n| --- | --- | --- |\n' +
+    space.items
+      .map((n) => projects[n - 1])
+      .filter((p) => p.status === 'live')
+      .map((p) => {
+        const url = values['live-room']
+          ? 'https://codewithimanshu.github.io/' + p.slug + '/'
+          : '../' + p.slug + '/index.html';
+        return `| [**${entry(p.title)}**](https://github.com/codewithimanshu/${p.slug}) | ${entry(p.description)} | [Open demo](${url}) |`;
+      })
+      .join('\n'),
+).join('\n\n');
 const plannedRows = upcoming
   .map((p) => `| **${entry(p.title)}** | ${entry(p.description)} |`)
   .join('\n');
@@ -75,12 +83,19 @@ I hid the bug in a tiny signup page. Give your agent the starter page and ask it
 | Tap the button at 360, 390 and 430 pixels | The signup screen opens at every width. |
 | Run the same check on desktop | The original desktop flow still works. |
 
-**On my desk now** · The Build Room, a 3D map of my projects. Drag to rotate the room, tap the lamp to work late and click the plant by the turntable for a small surprise.
+**On my desk now** · The Build Room, a 3D map of my projects. Choose a workspace to change the 3D exhibit and numbered projects. Drag to rotate the room, tap the lamp to work late and click the plant by the turntable for a small surprise.
 
 ## Projects
 
-| Repository | What to try | Live |
-| --- | --- | --- |
+<a href="${roomUrl}">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero.png">
+  <img width="100%" src="./assets/workspaces.webp" alt="Six workspaces in the Build Room. Choose a desk to explore its projects.">
+</picture>
+</a>
+
+${browser.SPACES.map((s) => '[' + s.title + '](#' + s.title.toLowerCase().replaceAll(' ', '-') + ')').join(' · ')}
+
 ${rows}
 
 ## Coming next
