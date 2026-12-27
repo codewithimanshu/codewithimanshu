@@ -91,7 +91,7 @@ fs.mkdirSync(output, { recursive: true });
       await control('#night');
       await p.evaluate(() => scrollTo(0, 0));
       await $('.sheet [data-open="index"]').click();
-      assert.equal(await $('.project-row').count(), 8);
+      assert.equal(await $('.project-row').count(), 28);
       await p.keyboard.press('Escape');
       await $('[data-open="contact"]').click();
       assert.equal(await $('.connect-link').count(), 4);
