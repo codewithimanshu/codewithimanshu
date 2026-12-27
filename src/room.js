@@ -167,6 +167,13 @@ function boot() {
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   model = studio();
+  window.addEventListener('workspace', ({ detail: n }) => {
+    if (staticMode) return;
+    model.selectSpace(n);
+    renderer.shadowMap.needsUpdate = true;
+    goal = { ...init, turn: [0.62, 0.49, 0.74, 0.39, 0.51, 0.79][n] };
+    update();
+  });
   contact(0, -0.6, 0, 13.9, 10.95, 0.27);
   contact(0.02, -0.591, 0.1, 11.45, 8.45, 0.38);
   resize();

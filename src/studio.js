@@ -1,5 +1,20 @@
 import * as T from 'three';
-import { world, group, box, cyl, oval, ring, path, flat, rand, pick, contact, batch } from './kit.js';
+import {
+  world,
+  paint,
+  material,
+  group,
+  box,
+  cyl,
+  oval,
+  ring,
+  path,
+  flat,
+  rand,
+  pick,
+  contact,
+  batch,
+} from './kit.js';
 import { landscape, screen, print, rug, vinyl } from './art.js';
 const pi = Math.PI,
   wood = 0xc17c49,
@@ -205,7 +220,7 @@ export function studio() {
   box(0, 0.051, 0, 0.849, 0.093, 0.569, ink, 0.04, display);
   box(0, 0.376, -0.012, 0.208, 0.602, 0.168, ink, 0.034, display);
   box(0, 1.112, 0, 2.51, 1.51, 0.177, black, 0.077, display);
-  flat(0, 1.133, 0.093, 2.346, 1.343, screen(false), display);
+  const monitor = flat(0, 1.133, 0.093, 2.346, 1.343, screen(false), display);
   oval(0, 0.428, 0.09, 0.03, 0.014, 0.016, ivory, display);
   contact(0, 0.011, 0, 2.649, 1.052, 0.671, display);
   let kb = group(-0.054, 1.712, -1.087, world, -0.032);
@@ -310,5 +325,80 @@ export function studio() {
   }
   plant(0, 0.562, 0, 0.67, ivory, stack);
   batch();
-  return { sky, day, night, glow };
+  // Each workspace adds a small physical exhibit to the open floor by the desk.
+  const screens = [monitor.material],
+    exhibits = [null];
+  const palette = [0x678c79, 0x526a98, 0x20736a, 0xb4654e, 0x456580, 0x875550];
+  const accents = ['#f37540', '#93caff', '#72e5b0', '#ffa775', '#ffe17d', '#f2c996'];
+  for (let n = 1; n < 6; n++) {
+    const g = group(2.85, 0.05, 1.73, world, -0.19);
+    exhibits.push(g);
+    g.visible = false;
+    const accent = new T.Color(accents[n]).getHex();
+    const block = (x, y, z, w, h, d, c) => box(x, y, z, w, h, d, c, 0.035, g);
+    block(0, 0.32, 0, 1.5, 0.64, 1.18, walnut);
+    block(0, 0.68, 0, 1.61, 0.11, 1.27, maple);
+    for (let y of [0.2, 0.48]) block(0, y, 0.6, 1.32, 0.2, 0.055, wood);
+    if (n === 1) {
+      for (let i = -1; i <= 1; i++) {
+        for (let j = 0; j < 3; j++) block(i * 0.45, 0.88 + j * 0.31, 0, 0.39, 0.27, 0.81, ink);
+        for (let j = 0; j < 3; j++)
+          block(i * 0.45, 0.88 + j * 0.31, 0.41, 0.26, 0.058, 0.03, j === 1 ? orange : accent);
+      }
+    } else if (n === 2) {
+      for (let i = 0; i < 6; i++) {
+        let h = [0.38, 0.74, 0.53, 0.99, 0.84, 1.36][i];
+        block(i * 0.236 - 0.59, 0.73 + h / 2, 0, 0.19, h, 0.53, i === 2 || i === 4 ? orange : accent);
+      }
+    } else if (n === 3) {
+      for (let j = 0; j < 5; j++)
+        block(
+          0,
+          0.8 + j * 0.11,
+          0,
+          1.26,
+          0.1,
+          0.73,
+          [ink, orange, ivory, accent, black][j],
+        ).rotation.y = j * 0.13;
+      oval(0, 1.55, 0, 0.32, 0.32, 0.32, orange, g);
+      ring(0, 1.55, 0, 0.51, 0.044, ivory, g);
+    } else if (n === 4) {
+      block(0, 1, 0, 0.86, 0.46, 0.68, orange);
+      block(0, 1.49, 0, 1.09, 0.6, 0.69, ivory);
+      block(0, 1.52, 0.35, 0.92, 0.32, 0.09, black);
+      for (let x of [-0.22, 0.22]) oval(x, 1.53, 0.411, 0.075, 0.095, 0.04, accent, g);
+      for (let x of [-0.51, 0.51]) cyl(x, 1, 0, 0.24, 0.24, 0.2, ink, g).rotation.z = pi / 2;
+      cyl(0, 1.91, 0, 0.026, 0.026, 0.25, ink, g);
+      oval(0, 2.06, 0, 0.09, 0.09, 0.09, orange, g);
+    } else {
+      for (let i = 0; i < 7; i++) {
+        const h = 0.68 + 0.14 * (i % 4);
+        block(-0.6 + i * 0.2, 0.73 + h / 2, 0, 0.184, h, 0.74, bookColors[i % bookColors.length]);
+        block(-0.6 + i * 0.2, 0.73 + h * 0.8, 0.38, 0.14, 0.064, 0.02, ivory);
+      }
+    }
+    screens.push(
+      paint(768, 432, (c) => {
+        c.fillStyle = '#102b32';
+        c.fillRect(0, 0, 768, 432);
+        c.fillStyle = accents[n];
+        c.font = 'bold 44px monospace';
+        c.fillText(['', 'AI LAB', 'MARKETS', 'DESIGN', 'ROBOTICS', 'LIBRARY'][n], 40, 72);
+        for (let j = 0; j < 30; j++) {
+          const h = 45 + Math.sin(j * 0.43 + n) * 33 + ((j * 17) % 63) + (n === 2 ? j * 4 : 0);
+          c.fillStyle = j % 4 === 0 ? '#fb774c' : accents[n];
+          c.fillRect(40 + 23 * j, 372 - h, 15, h);
+        }
+      }),
+    );
+  }
+  function selectSpace(n) {
+    exhibits.forEach((g, i) => {
+      if (g) g.visible = i === n;
+    });
+    monitor.material = screens[n];
+    material(0x678c79).color.setHex(palette[n]);
+  }
+  return { sky, day, night, glow, selectSpace };
 }
