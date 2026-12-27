@@ -57,15 +57,31 @@ export function walkthrough({ canvas, stage, scene, renderer, resize, render, mo
     $('step').textContent = n === 4 ? '04 / Verified' : '04 / Debugging · ' + (n + 1) + ' of 4';
     [task.textContent, $('feedback').textContent, action.textContent] = steps[n];
   }
+  let slowLoad;
   function load(fixed) {
+    clearTimeout(slowLoad);
+    frame.inert = true;
+    action.disabled = true;
+    slowLoad = setTimeout(() => {
+      $('feedback').textContent = 'Still loading. Open the full lesson below or retry here.';
+      action.textContent = 'Retry';
+      action.disabled = false;
+    }, 15000);
     frame.src = lesson + 'debugging/mobile-signup/' + (fixed ? 'solution' : 'starter') + '/index.html';
     show(fixed ? 3 : 0);
+    $('feedback').textContent = 'Loading the phone preview…';
   }
   function inspect(on) {
     frame.contentWindow.postMessage({ inspect: on }, '*');
   }
   window.addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || e.data?.lesson !== 'mobile-signup') return;
+    if (e.data.status === 'ready' && frame.inert) {
+      clearTimeout(slowLoad);
+      frame.inert = false;
+      action.disabled = false;
+      show(state);
+    }
     if (e.data.status === 'blocked' && state < 2) show(1);
     if (e.data.status === 'opened') {
       if (state === 3) show(4);
@@ -77,6 +93,7 @@ export function walkthrough({ canvas, stage, scene, renderer, resize, render, mo
     if (e.data.status === 'ready' && state === 4) show(3);
   });
   action.onclick = () => {
+    if (frame.inert) return load(state === 3);
     if (state === 0 || state === 1) {
       inspect(true);
       show(2);
@@ -191,7 +208,7 @@ export function walkthrough({ canvas, stage, scene, renderer, resize, render, mo
       $('screenKey').hidden = chapter !== 2;
       if (chapter !== 3)
         [$('chapter').textContent, $('cue').textContent, $('advance').textContent] = cuts[chapter];
-      else if (!frame.hasAttribute('src')) load(false);
+      if (chapter >= 1 && !frame.hasAttribute('src')) load(false);
     }
     if (
       renderer.domElement.width !== Math.floor(lens.clientWidth * renderer.getPixelRatio()) ||
